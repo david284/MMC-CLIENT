@@ -1,7 +1,8 @@
 <template>
 
   <q-dialog v-model='model' persistent>
-    <q-card style="min-width: 700px">
+    <q-card style="min-width: 800px">
+
       <q-banner inline-actions style="min-height: 0;" class="bg-primary text-white dense no-padding">
         <div class="text-h6">
           Parameter Information for {{ store.getters.node_name(props.nodeNumber) }}
@@ -14,60 +15,79 @@
       </q-banner>
 
       <q-card-section style="max-height: 80vh" class="scroll no-margin q-py-none">
-        <node-parameter Name="Node Number"
-                        :Value=store.state.nodes[props.nodeNumber].nodeNumber>
-        </node-parameter>
-        <node-parameter Name="Events Currently Stored"
-                        :Value=store.state.nodes[props.nodeNumber].eventCount>
-        </node-parameter>
-        <node-parameter Name="Manufacturer"
-                        :Value="store.state.nodes[props.nodeNumber].moduleManufacturerName">
-        </node-parameter>
-        <node-parameter Name="Module"
-                        :Value="store.state.nodes[props.nodeNumber].moduleName">
-        </node-parameter>
-        <node-parameter Name="Module Identifier"
-                        :Value="store.state.nodes[props.nodeNumber].moduleIdentifier">
-        </node-parameter>
-        <node-parameter Name="Producer"
-                        :Value=store.state.nodes[props.nodeNumber].producer>
-        </node-parameter>
-        <node-parameter Name="Consumer"
-                        :Value=store.state.nodes[props.nodeNumber].consumer>
-        </node-parameter>
-        <node-parameter Name="Consume own Events"
-                        :Value=store.state.nodes[props.nodeNumber].coe>
-        </node-parameter>
-        <node-parameter Name="Supports Bootloading"
-                        :Value=store.state.nodes[props.nodeNumber].bootloader>
-        </node-parameter>
-        <node-parameter Name="FLiM"
-                        :Value=store.state.nodes[props.nodeNumber].flim>
-        </node-parameter>
-        <node-parameter Name="VLCB"
-                        :Value=store.state.nodes[props.nodeNumber].VLCB>
-        </node-parameter>
-        <node-parameter Name="Node Variables"
-                        :Value=store.state.nodes[props.nodeNumber].parameters[6]>
-        </node-parameter>
-        <node-parameter Name="Events Supported"
-                        :Value=store.state.nodes[props.nodeNumber].parameters[4]>
-        </node-parameter>
-        <node-parameter Name="Event Variables"
-                        :Value=store.state.nodes[props.nodeNumber].parameters[5]>
-        </node-parameter>
-        <node-parameter Name="CPU Name"
-                        :Value="store.state.nodes[props.nodeNumber].cpuName">
-        </node-parameter>
-        <node-parameter Name="Interface"
-                        :Value="store.state.nodes[props.nodeNumber].interfaceName">
-        </node-parameter>
-        <node-parameter Name="Firmware Version"
-                        :Value=moduleVersionString>
-        </node-parameter>
-        <node-parameter Name="Module Descriptor Filename"
-                        :Value="moduleDescriptorFilename">
-        </node-parameter>
+
+        <q-card inline flat class="no-margin q-py-none row">
+          <q-card inline class="q-pa-xs" flat style="width: 330px">
+
+            <node-parameter Name="Module"
+                            :Value="store.state.nodes[props.nodeNumber].moduleName">
+            </node-parameter>
+            <node-parameter Name="Node Number"
+                            :Value=store.state.nodes[props.nodeNumber].nodeNumber>
+            </node-parameter>
+            <node-parameter Name="Events Currently Stored"
+                            :Value=store.state.nodes[props.nodeNumber].eventCount>
+            </node-parameter>
+            <node-parameter Name="Producer"
+                            :Value=store.state.nodes[props.nodeNumber].producer>
+            </node-parameter>
+            <node-parameter Name="Consumer"
+                            :Value=store.state.nodes[props.nodeNumber].consumer>
+            </node-parameter>
+            <node-parameter Name="Consume own Events"
+                            :Value=store.state.nodes[props.nodeNumber].coe>
+            </node-parameter>
+            <node-parameter Name="Supports Bootloading"
+                            :Value=store.state.nodes[props.nodeNumber].bootloader>
+            </node-parameter>
+            <node-parameter Name="FLiM"
+                            :Value=store.state.nodes[props.nodeNumber].flim>
+            </node-parameter>
+            <node-parameter Name="VLCB"
+                            :Value=store.state.nodes[props.nodeNumber].VLCB>
+            </node-parameter>
+            <node-parameter Name="Node Variables"
+                            :Value=store.state.nodes[props.nodeNumber].parameters[6]>
+            </node-parameter>
+            <node-parameter Name="Events Supported"
+                            :Value=store.state.nodes[props.nodeNumber].parameters[4]>
+            </node-parameter>
+            <node-parameter Name="Event Variables"
+                            :Value=store.state.nodes[props.nodeNumber].parameters[5]>
+            </node-parameter>
+          </q-card>
+
+          <q-card inline class="q-pa-xs" flat style="width: 420px">
+            <node-parameter Name="Module Manufacturer"
+                            :Value="store.state.nodes[props.nodeNumber].moduleManufacturerName">
+            </node-parameter>
+            <node-parameter Name="Module Identifier"
+                            :Value="store.state.nodes[props.nodeNumber].moduleIdentifier">
+            </node-parameter>
+            <node-parameter Name="Firmware Version"
+              :Value=moduleVersionString>
+            </node-parameter>
+            <node-parameter Name="Firmware Target Processor"
+              :Value="store.state.nodes[props.nodeNumber].firmwareProcessorName">
+            </node-parameter>
+            <node-parameter Name="Module Descriptor Filename"
+              :Value="moduleDescriptorFilename">
+            </node-parameter>
+            <node-parameter Name="CPU Manufacturer"
+              :Value="store.state.nodes[props.nodeNumber].cpuManufacturerName">
+            </node-parameter>
+            <node-parameter Name="Physical CPU ID"
+              :Value="store.state.nodes[props.nodeNumber].cpuDeviceID">
+            </node-parameter>
+            <node-parameter Name="Physical CPU Name"
+              :Value="store.state.nodes[props.nodeNumber].cpuDeviceName">
+            </node-parameter>
+            <node-parameter Name="Interface"
+              :Value="store.state.nodes[props.nodeNumber].interfaceName">
+            </node-parameter>
+          </q-card>
+
+        </q-card>
 
         <q-card flat style="min-height: 20px"/>
         <q-separator />

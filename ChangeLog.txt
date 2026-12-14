@@ -1,3 +1,9 @@
+Verson 0.2.40
+  Tweaked spacing in StartupDialog
+  Updated NodeParameterDialog with physical CPU name
+  Renamed cpu name to Firmware Processor
+  Updated layout of NodeParameterDialog
+
 Version 0.23.3
   Merged PR #14 Add package lock file
   Merged PR #15 create GitHub action for lint

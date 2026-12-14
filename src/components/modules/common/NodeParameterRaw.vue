@@ -1,12 +1,12 @@
 <template>
-  <q-card class="q-pa-xs" flat style="min-width: 300px">
+  <q-card class="q-pa-xs" flat style="min-width: 240px">
 
-<q-input 
+<q-input
   filled
   :label = label
-  v-model="variable" 
+  v-model="variable"
   outlined
-  disable 
+  disable
   readonly />
 
 </q-card>
