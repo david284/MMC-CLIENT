@@ -1151,13 +1151,17 @@ socket.on("CBUS_NO_SUPPORT", (data) => {
 })
 
 socket.on("CBUS_TRAFFIC", (data) => {
-//  utils.timeStampedLog(`RECEIVED CBUS_TRAFFIC`)
+  utils.timeStampedLog(`RECEIVED CBUS_TRAFFIC: ${JSON.stringify(data)}`)
   state.cbusTrafficTimeStamp = Date.now()
   state.nodeTraffic.push(data)
   if (state.nodeTraffic.length > 32) {
     state.nodeTraffic.shift()
   }
   eventBus.emit('BUS_TRAFFIC_EVENT', data)
+  if(data){
+    eventBus.emit('BUS_TRAFFIC_EVENT_MNEMONIC', data.json.mnemonic)
+    utils.timeStampedLog(`RECEIVED BUS_TRAFFIC_EVENT_MNEMONIC: ${JSON.stringify(data.json.mnemonic)}`)
+  }
 })
 
 socket.on("connect", () => {

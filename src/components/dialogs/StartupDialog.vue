@@ -58,7 +58,7 @@
 
            <q-card flat inline class="q-pa-xs" style="width: 380px">
 
-            <q-card-section class="q-pa-xs" style="height: 450px">
+            <q-card-section class="q-pa-xs" style="height: 380px">
 
               <q-card-section>
                 <div class="text-h6">
@@ -69,7 +69,7 @@
                 </div>
               </q-card-section>
 
-              <q-card-section  style="width: 350px; height: 300px">
+              <q-card-section  style="width: 350px;">
                 <div class="text-h6">
                   Connection details
                 </div>
