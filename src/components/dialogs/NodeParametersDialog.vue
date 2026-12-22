@@ -67,8 +67,11 @@
             <node-parameter Name="Firmware Version"
               :Value=moduleVersionString>
             </node-parameter>
-            <node-parameter Name="Firmware Target Processor"
+            <node-parameter Name="Firmware Processor Name"
               :Value="store.state.nodes[props.nodeNumber].firmwareProcessorName">
+            </node-parameter>
+            <node-parameter Name="Firmware Processor Type"
+              :Value="store.state.nodes[props.nodeNumber].firmwareProcessorType">
             </node-parameter>
             <node-parameter Name="Module Descriptor Filename"
               :Value="moduleDescriptorFilename">
@@ -76,11 +79,14 @@
             <node-parameter Name="CPU Manufacturer"
               :Value="store.state.nodes[props.nodeNumber].cpuManufacturerName">
             </node-parameter>
-            <node-parameter Name="Physical CPU ID"
+            <node-parameter Name="Physical CPU Device ID"
               :Value="store.state.nodes[props.nodeNumber].cpuDeviceID">
             </node-parameter>
             <node-parameter Name="Physical CPU Name"
               :Value="store.state.nodes[props.nodeNumber].cpuDeviceName">
+            </node-parameter>
+            <node-parameter Name="Physical CPU Type"
+              :Value="store.state.nodes[props.nodeNumber].cpuDeviceType">
             </node-parameter>
             <node-parameter Name="Interface"
               :Value="store.state.nodes[props.nodeNumber].interfaceName">

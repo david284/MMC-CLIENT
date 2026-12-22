@@ -24,8 +24,8 @@
               Module name: {{ store.state.nodes[nodeNumber].moduleName }}<br/>
               Module identifier: {{ store.state.nodes[nodeNumber].moduleIdentifier }}<br/>
               Module version: {{ store.state.nodes[nodeNumber].moduleVersion }}<br/>
-              Processor type: {{ store.state.nodes[nodeNumber].cpuName }}<br/>
-              Processor code: {{ store.state.nodes[nodeNumber].parameters[9] }}<br/>
+              Physical Processor: {{ store.state.nodes[nodeNumber].cpuDeviceName }}<br/>
+              Physical Processor Type: {{ store.state.nodes[nodeNumber].cpuDeviceType }}<br/>
               Current module descriptor:  {{ moduleDescriptorFilename }}<br/>
               Current descriptor location:  {{ moduleDescriptorLocation }}
             </div>
@@ -35,7 +35,7 @@
             <div class="text-subtitle2">
               The file is matched using the module identifier, version number and processor code, the name portion is not used<br/>
               If no match is found, then it will fall back to using just the module identifier and the version number<br/>
-              Modules that need files using the processor code are the exception, most won't use it<br/>
+              Modules that need files using the processor type are the exception, most won't use it<br/>
               User files always take precedence if same filename exists in System, allowing permanent override of System files<br/>
               User file timestamp is in red if a newer System file exists - to use the newer System file, delete the User file<br/>
             </div>
