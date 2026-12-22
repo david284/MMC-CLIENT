@@ -33,7 +33,7 @@
 
           <q-card-section  style="width: 600px;" class="no-margin q-py-none">
             <div class="text-subtitle2">
-              The file is matched using the module identifier, version number and processor code, the name portion is not used<br/>
+              The file is matched using the module identifier, version number and processor type, the name portion is not used<br/>
               If no match is found, then it will fall back to using just the module identifier and the version number<br/>
               Modules that need files using the processor type are the exception, most won't use it<br/>
               User files always take precedence if same filename exists in System, allowing permanent override of System files<br/>
