@@ -35,7 +35,7 @@
             <div v-if="showFileInfo" class="text-body1">
               File module type: {{ store.state.moduleNames[fileModuleID].name }}
               <br/>
-              File CPU type: {{ fileCpuType }}
+              File CPU: {{ targetCpuName }}
               <br/>
               File version: {{ fileVersion }}
               <br/>
@@ -66,7 +66,7 @@
             <div class="text-body1">
               Node Module type: {{ store.state.nodes[nodeNumber].moduleName }}
               <br/>
-              Node CPU type: {{ store.state.nodes[nodeNumber].cpuName }} ({{ store.state.nodes[nodeNumber].parameters[9] }})
+              Physical CPU type: {{ cpuDeviceName }}
             </div>
           </q-card-section>
 
@@ -145,6 +145,7 @@ const enableProgram = ref(false)
 const uploadFile = ref(null)
 const programCONFIG = ref(false)
 const programEEPROM = ref(false)
+const cpuDeviceName = ref("")
 const cpuTypeCheckIgnore = ref(false)
 const bootModeFlag = ref(false)
 const programEEPROMCheckBoxDisabled = ref(false)
@@ -153,7 +154,7 @@ const cpuTypeCheckBoxDisabled = ref(false)
 const FIRMWARE_STATUS = ref()
 const progressText = ref('')
 const fileModuleID = ref(null)
-const fileCpuType = ref(null)
+const targetCpuName = ref(null)
 const fileVersion = ref(null)
 const fileLoadAddress = ref (null)
 const fileBootable = ref (null)
@@ -188,6 +189,9 @@ const model = computed({
 watch(model, () => {
   //console.log(logPrefix + `: WATCH model: mode ` + props.mode)
   Title.value = "program node " + store.getters.node_name(props.nodeNumber)
+  cpuDeviceName.value = store.state.nodes[props.nodeNumber].cpuDeviceName ?
+    store.state.nodes[props.nodeNumber].cpuDeviceName :
+    store.state.nodes[props.nodeNumber].firmwareProcessorName
   //
   clearAllSelections()
   //
@@ -290,7 +294,7 @@ store.eventBus.on('FIRMWARE_INFO', (data) => {
       let nodeCpuType = store.state.nodes[props.nodeNumber].parameters[9]
       let nodeModuleType = store.state.nodes[props.nodeNumber].parameters[3]
       fileModuleID.value = "A5" + decToHex(data.moduleID, 2)
-      fileCpuType.value = data.targetCpuType
+      targetCpuName.value = data.targetCpuName
       fileVersion.value = data.versionNumber
       fileLoadAddress.value = data.loadAddress
       fileBootable.value = data.bootable
@@ -305,8 +309,8 @@ store.eventBus.on('FIRMWARE_INFO', (data) => {
       enableProgram.value=true
       // check matching CPU type
       if (nodeCpuType != undefined){
-        //timeStampedLog(logPrefix + `: FIRMWARE_INFO event: node ${props.nodeNumber} cpuTypes ${fileCpuType.value} ${nodeCpuType}` )
-        if (fileCpuType.value != nodeCpuType){
+        //timeStampedLog(logPrefix + `: FIRMWARE_INFO event: node ${props.nodeNumber} cpuTypes ${firmwareProcessorName.value} ${nodeCpuType}` )
+        if (targetCpuName.value != cpuDeviceName.value){
           cpuTypeCheckIgnore.value = true
           cpuTypeCheckBoxDisabled.value = true
           $q.notify({

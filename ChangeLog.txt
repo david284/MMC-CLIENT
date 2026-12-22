@@ -3,6 +3,7 @@ Verson 0.2.40
   Updated NodeParameterDialog with physical CPU name
   Renamed cpu name to Firmware Processor
   Updated layout of NodeParameterDialog
+  Changed ProgramNodeDialog to display and use processor names for node cpu & file cpu matching
 
 Version 0.23.3
   Merged PR #14 Add package lock file
